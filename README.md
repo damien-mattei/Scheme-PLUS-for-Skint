@@ -121,13 +121,14 @@ continue is not translated. Limit , as with the do of R7RS : a procedure called 
 stops this translation , by region as ANNOTATION-OFF , <b>LOOPS-ON</b> starts it again : see
 <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29" target="_blank">the manual</a>.</p>
 <p>The times of the benchmarks of Scheme+ (<a href="examples/benchmarks">examples/benchmarks</a> , translated from Scheme+
-for Racket , <b>examples/benchmarks/run-benchmarks.sh</b>) , in ms (the median of 3 elapsed times) , without the annotation and with
+for Racket , <b>examples/benchmarks/run-benchmarks.sh</b>) , in ms (the median of 3 elapsed times , on the performance
+cores , each run alone) , without the annotation and with
 it (prefix source / infix source) :</p>
 <table>
 <tr><th></th><th>flonums</th><th>product of matrices</th><th>integers (Syracuse)</th><th>trapezoids</th></tr>
-<tr><td>Scheme (without Scheme+)</td><td>1120</td><td>3480</td><td>2980</td><td>700</td></tr>
-<tr><td>Scheme+ without the annotation</td><td>1270 / 1250</td><td>3890 / 13800</td><td>2910 / 3960</td><td>680 / 710</td></tr>
-<tr><td>Scheme+ with the annotation</td><td>1210 / 1130</td><td>3550 / 3600</td><td>2900 / 2930</td><td>690 / 680</td></tr>
+<tr><td>Scheme (without Scheme+)</td><td>1020</td><td>3260</td><td>2780</td><td>630</td></tr>
+<tr><td>Scheme+ without the annotation</td><td>1190 / 970</td><td>3350 / 12550</td><td>2750 / 3670</td><td>620 / 640</td></tr>
+<tr><td>Scheme+ with the annotation</td><td>1110 / 1040</td><td>3410 / 3310</td><td>2800 / 2670</td><td>620 / 610</td></tr>
 </table>
 <p>All the versions give the same results. With the annotation a program of Scheme+ in infix runs at the speed of the same
 program written in Scheme. Without it , the square brackets (that find the type of the container at each access) and the variables
@@ -229,7 +230,7 @@ SRFI 25) , <b>make sssdyna</b>.</li>
 brackets of the matrices overloaded in the library and used by the program) and the type annotation : the network is a
 record built by a procedure with named arguments (<code>(make-ReseauRetroPropagation 'nc #(1 2 1) 'nbiter 5000
 ...)</code>) , its methods are procedures , with a fixed seed : the results are the same at each run.
-<b>make retro</b> (a few minutes).</li>
+<b>make retro</b> (a little more than a minute : the network SINE learns in 55 s).</li>
 <li><a href="examples/benchmarks">benchmarks/</a> : the benchmarks of Scheme+ , <b>./run-benchmarks.sh</b> (see
 <a href="#type-annotation">The type annotation</a>).</li>
 </ul>
