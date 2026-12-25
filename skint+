@@ -1,0 +1,7 @@
+#!/bin/bash
+# Runs a program converted by Scheme+ for Skint : skint+ program.scm [arguments]
+# (skint program.scm [arguments] does the same) ; skint is the one of the last make (.skint) , or the one of $SKINT
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+S=${SKINT:-$(cat "$D/.skint" 2>/dev/null)}
+[ $# = 0 ] && { echo "usage : skint+ program.scm [arguments]" >&2; exit 2; }
+exec "${S:-skint}" "$@"

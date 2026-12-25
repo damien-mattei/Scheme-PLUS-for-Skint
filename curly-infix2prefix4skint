@@ -1,0 +1,6 @@
+#!/bin/bash
+# The parser of Scheme+ for Skint : curly-infix2prefix4skint [--verbose] [--prefix] [-I directory] program+.scm > program.scm
+# It runs lib/curly-infix2prefix4skint.code (made by make) with the skint of the last make (.skint) , or the one of $SKINT
+export SCHEME_PLUS_SKINT_HOME=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+[ -f "$SCHEME_PLUS_SKINT_HOME/lib/curly-infix2prefix4skint.code" ] || { echo "curly-infix2prefix4skint : run make in $SCHEME_PLUS_SKINT_HOME before" >&2; exit 1; }
+exec "$SCHEME_PLUS_SKINT_HOME/skint+" "$SCHEME_PLUS_SKINT_HOME/lib/curly-infix2prefix4skint.code" "$@" < /dev/null
